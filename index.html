@@ -1135,7 +1135,7 @@ cert:{tag:'',title:'',text:'',badge:'',img:'',r0:'',r1:'',r2:'',idl:'',idv:'',bt
 contact:{wa:'',waLabel:'تواصل عبر الواتساب',msg:'',email:'',addr:'',hours:'',about:'',social:[]},
 products:{tag:'منتجاتنا',title:'منتجاتنا وباقاتنا',sub:'',groups:[]},
 order:{btn:'اطلب الآن',title:'إتمام الطلب',note:'الدفع يتم عبر صفحة دفع آمنة ومشفّرة.'},
-seo:{desc:'',img:''},api:''};
+seo:{desc:'',img:'',ga:'',gsv:''},api:''};
 function fill(t,d){for(const k in d){if(t[k]===undefined||t[k]===null)t[k]=clone(d[k]);else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object'&&!Array.isArray(t[k]))fill(t[k],d[k])}return t}
 function mig(s){s=s&&typeof s==='object'?s:{};fill(s,DEF);
 ['partners','services','works','reviews'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});
@@ -1165,8 +1165,7 @@ let h=SRC.replace(/(<script type="application\/json" id="st">)[\s\S]*?(<\/script
 .replace(/(<meta property="og:title" content=")[^"]*(")/,(m,x,y)=>x+t+y)
 .replace(/(<meta property="og:description" content=")[^"]*(")/,(m,x,y)=>x+d+y)
 .replace(/(<meta property="og:image" content=")[^"]*(")/,(m,x,y)=>x+(isUrl(S.seo.img)?esc(S.seo.img):'')+y)
-.replace(/(<meta name="theme-color" content=")[^"]*(")/,(m,x,y)=>x+'#090c0a'+y).replace(/media="all"(\s+onload=)/,'media="print"$1');
-return h}
+.replace(/(<meta name="theme-color" content=")[^"]*(")/,(m,x,y)=>x+'#090c0a'+y).replace(/media="all"(\s+onload=)/,'media="print"$1');{const gi=/^G-[A-Z0-9]+$/i.test(String(S.seo.ga||'').trim())?String(S.seo.ga).trim().toUpperCase():'';const gm=/content="([^"]+)"/.exec(String(S.seo.gsv||''))||/^\s*([\w.\-]+)\s*$/.exec(String(S.seo.gsv||''));let ex='';if(gm&&!/[<>"]/.test(gm[1]))ex+='<meta name="google-site-verification" content="'+gm[1]+'">';if(gi)ex+='<script async src="https://www.googletagmanager.com/gtag/js?id='+gi+'"><\/script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","'+gi+'");<\/script>';if(ex)h=h.replace('</head>',ex+'</head>')}return h}
 function dl(){const blob=new Blob([buildHTML()],{type:'text/html'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 const sizeOf=()=>new Blob([buildHTML()]).size;
 const fmtSize=b=>b>1048576?(b/1048576).toFixed(2)+' MB':Math.round(b/1024)+' KB';
@@ -1658,7 +1657,7 @@ settings(){const u=apiUrl();return cbSetH()+mailSetH()+CARD(`${I.wa} قوالب 
 <p class="hint" style="margin-top:.8rem">بعد الربط، يصير رمز الدخول للوحة هو <b>ADMIN_PASSWORD</b> اللي حطيته في Cloudflare. الرمز يتحقق منه الخادم، وما يقدر أحد يشوف الطلبات بدونه.</p></details>`)
 +CARD(`${I.lock} رابط الدخول السري`,'افتح هذا الرابط واحفظه في المفضلة، يفتح لك نافذة دخول الموظفين مباشرة.',`<div class="row"><code class="cpy" data-a="copy:${esc(location.origin.startsWith('http')?location.origin+location.pathname:'https://username.github.io/')}#admin" style="padding:.6rem .9rem;flex:1;text-align:left">${esc(location.origin.startsWith('http')?location.origin+location.pathname:'رابط-موقعك/')}#admin</code></div><small class="hint">اضغط على الرابط لنسخه.</small>`)
 +CARD(`${I.link} الدفع عبر نال باي`,'',`<p style="opacity:.75;font-size:.9rem;line-height:1.9">كل باقة لها رابط دفع خاص من حسابك في نال باي. من <b>المنتجات والباقات ← تعديل</b> الصق رابط الدفع في خانة «رابط الدفع». العميل بعد ما يسجّل طلبه يطلع له زر «ادفع الآن» يوديه لصفحة الدفع مباشرة. تأكيد الدفع يوصلك من نال باي، وبعدها غيّر حالة الطلب إلى «مدفوع».</p>`)
-+CARD('المشاركة ومحركات البحث','هذي اللي تظهر لما ينرسل رابط موقعك في واتساب أو يظهر في Google.',`${F('وصف الموقع','seo.desc',{ta:1,ph:S.contact.about})}${F('رابط صورة المشاركة','seo.img',{v:'url',dir:'ltr',h:'ارفع صورة (1200×630) على مستودع GitHub نفسه والصق رابطها هنا، مثل https://username.github.io/og.png'})}`)
++CARD('المشاركة ومحركات البحث','هذي اللي تظهر لما ينرسل رابط موقعك في واتساب أو يظهر في Google.',`${F('وصف الموقع','seo.desc',{ta:1,ph:S.contact.about})}${F('معرّف Google Analytics (GA4)','seo.ga',{dir:'ltr',ph:'G-XXXXXXXXXX',h:'من Google Analytics ← Admin ← Data streams. اتركه فاضي إذا ما تبي تتبع الزيارات.'})}${F('رمز التحقق من Search Console','seo.gsv',{dir:'ltr',ph:'google-site-verification=...',h:'من Search Console ← إضافة موقع ← HTML tag. الصق السطر كامل أو قيمة content بس.'})}${F('رابط صورة المشاركة','seo.img',{v:'url',dir:'ltr',h:'ارفع صورة (1200×630) على مستودع GitHub نفسه والصق رابطها هنا، مثل https://username.github.io/og.png'})}`)
 +CARD('النسخ الاحتياطي','احفظ نسخة من كل محتوى الموقع على جهازك، واسترجعها وقت ما تحتاج.',`<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="abtn" data-a="bk">${I.save}تنزيل نسخة احتياطية</button><label class="abtn" style="cursor:pointer">${I.up}استعادة نسخة<input type="file" accept=".json,application/json" data-restore hidden></label>${LS.g('ps_draft')?`<button class="abtn dng" data-a="draftdel">${I.trash}حذف المسودة المحفوظة</button>`:''}</div>`)
 +CARD('حجم الموقع','',sizeH())}};
 const CONTENT={
@@ -1867,7 +1866,8 @@ function setRole(r,p,n){ROLE=r==='staff'?'staff':'owner';PERMS=ROLE==='staff'?(A
 async function adminBoot(){try{const r=await fetch(apiUrl()+'/api/ping');const j=await r.json().catch(()=>({}));PING2=j&&j.v>=2?j:{old:true}}catch(e){PING2={old:true}}
 if(PING2.old){if(isOwner())say('ملف الـ Worker عندك قديم — ارفع ملف worker.js الجديد على Cloudflare عشان تشتغل المزامنة والموظفين وحسابات العملاء والكاش باك.','warn');return}
 try{const j=await apiCall('/api/me');setRole(j.role,j.perms,j.name||UNAME)}catch(e){if(e.message==='auth')return}
-panel();syRun();cuLoad(true);if(isOwner())teamLoad()}
+panel();syRun();cuLoad(true);if(isOwner())teamLoad();bkNag()}
+function bkNag(){if(!isOwner())return;const t=+LS.g('ps_bkt')||0;if(Date.now()-t>7*864e5)setTimeout(()=>say('ما سويت نسخة احتياطية منذ أكثر من أسبوع. اضغط «نسخة احتياطية» في الإعدادات وخزّنها عندك.','warn'),1500)}
 function staffHome(){const L=NAVS.filter(n=>n[0]!=='home'&&canPg(n[0]));return `<div class="hello"><div><h2>هلا ${esc(UNAME||'')} 👋</h2><p>${new Date().toLocaleDateString('ar-SA-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div></div>
 <div class="sth">${L.map(([k,t,ic])=>`<button data-pg="${k}"><i>${ic}</i><b>${t}</b></button>`).join('')||'<p>ما عندك صلاحيات بعد، كلّم صاحب الحساب.</p>'}</div>`}
 const locPh2=p=>String(p||'').startsWith('966')?'0'+String(p).slice(3):(p?'+'+p:'');
@@ -2356,7 +2356,7 @@ if(a==='clr'){set(S,parts[1],'');return changed(1)}
 if(a==='setv'){set(S,parts[1],parts.slice(2).join(':'));return changed(1)}
 if(a==='ping'){if(!apiUrl()){window._ping='<div class="anote warn" style="margin:0 0 1rem">الصق رابط الخدمة أولاً</div>';return panel()}window._ping='<p class="hint">جارٍ الاختبار...</p>';panel();try{const r=await fetch(apiUrl()+'/api/ping');const j=await r.json();const ok=j.ok&&j.db&&j.password;
 window._ping=`<div class="anote ${ok?'':'warn'}" style="margin:0 0 1rem">${ok?I.ok+' الخدمة متصلة وجاهزة لاستقبال الطلبات ✓':(j.ok?I.warn+' الخدمة تعمل لكن ناقصها: '+[!j.db&&'ربط قاعدة البيانات (DB)',!j.password&&'رمز ADMIN_PASSWORD'].filter(Boolean).join(' و '):'رد غير متوقع')}</div>`}catch(x){window._ping=`<div class="anote err" style="margin:0 0 1rem">تعذّر الاتصال — تأكد من الرابط وأن الـ Worker منشور.</div>`}return panel()}
-if(a==='bk'){const s=JSON.stringify({ps_backup:1,t:new Date().toISOString(),data:S});const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));l.download='plant-studio-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();return toast('تم تنزيل النسخة الاحتياطية')}
+if(a==='bk'){LS.s('ps_bkt',String(Date.now()));const s=JSON.stringify({ps_backup:1,t:new Date().toISOString(),data:S});const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));l.download='plant-studio-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();return toast('تم تنزيل النسخة الاحتياطية')}
 if(a==='draftuse'){const d=readDraft();if(d){S=mig(d.s);site();note='';say('تمت استعادة المسودة. راجعها ثم اضغط «حفظ ونشر».');markDirty()}return}
 if(a==='draftdel'){LS.d('ps_draft');note='';toast('تم حذف المسودة');return panel()}
 if(a==='dl'){dl();PUB=JSON.stringify(S);LS.d('ps_draft');return say('تم تنزيل index.html محدّثاً ✓ — ارفعه على GitHub مكان الملف القديم ليظهر للزوار.')}
