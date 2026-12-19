@@ -1135,7 +1135,7 @@ cert:{tag:'',title:'',text:'',badge:'',img:'',r0:'',r1:'',r2:'',idl:'',idv:'',bt
 contact:{wa:'',waLabel:'تواصل عبر الواتساب',msg:'',email:'',addr:'',hours:'',about:'',social:[]},
 products:{tag:'منتجاتنا',title:'منتجاتنا وباقاتنا',sub:'',groups:[]},
 order:{btn:'اطلب الآن',title:'إتمام الطلب',note:'الدفع يتم عبر صفحة دفع آمنة ومشفّرة.'},
-seo:{desc:'',img:'',ga:'',gsv:''},api:''};
+seo:{desc:'',img:'',ga:'',gsv:'',meta:'',tt:''},api:''};
 function fill(t,d){for(const k in d){if(t[k]===undefined||t[k]===null)t[k]=clone(d[k]);else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object'&&!Array.isArray(t[k]))fill(t[k],d[k])}return t}
 function mig(s){s=s&&typeof s==='object'?s:{};fill(s,DEF);
 ['partners','services','works','reviews'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});
@@ -1165,7 +1165,15 @@ let h=SRC.replace(/(<script type="application\/json" id="st">)[\s\S]*?(<\/script
 .replace(/(<meta property="og:title" content=")[^"]*(")/,(m,x,y)=>x+t+y)
 .replace(/(<meta property="og:description" content=")[^"]*(")/,(m,x,y)=>x+d+y)
 .replace(/(<meta property="og:image" content=")[^"]*(")/,(m,x,y)=>x+(isUrl(S.seo.img)?esc(S.seo.img):'')+y)
-.replace(/(<meta name="theme-color" content=")[^"]*(")/,(m,x,y)=>x+'#090c0a'+y).replace(/media="all"(\s+onload=)/,'media="print"$1');{const gi=/^G-[A-Z0-9]+$/i.test(String(S.seo.ga||'').trim())?String(S.seo.ga).trim().toUpperCase():'';const gm=/content="([^"]+)"/.exec(String(S.seo.gsv||''))||/^\s*([\w.\-]+)\s*$/.exec(String(S.seo.gsv||''));let ex='';if(gm&&!/[<>"]/.test(gm[1]))ex+='<meta name="google-site-verification" content="'+gm[1]+'">';if(gi)ex+='<script async src="https://www.googletagmanager.com/gtag/js?id='+gi+'"><\/script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","'+gi+'");<\/script>';if(ex)h=h.replace('</head>',ex+'</head>')}return h}
+.replace(/(<meta name="theme-color" content=")[^"]*(")/,(m,x,y)=>x+'#090c0a'+y).replace(/media="all"(\s+onload=)/,'media="print"$1');{const gi=/^G-[A-Z0-9]+$/i.test(String(S.seo.ga||'').trim())?String(S.seo.ga).trim().toUpperCase():'';const gm=/content="([^"]+)"/.exec(String(S.seo.gsv||''))||/^\s*([\w.\-]+)\s*$/.exec(String(S.seo.gsv||''));let ex='';if(gm&&!/[<>"]/.test(gm[1]))ex+='<meta name="google-site-verification" content="'+gm[1]+'">';if(gi)ex+='<script async src="https://www.googletagmanager.com/gtag/js?id='+gi+'"><\/script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","'+gi+'");<\/script>';if(ex)h=h.replace('</head>',ex+'</head>')}h=h.replace('</head>',pixH()+'</head>');return h}
+function pixH(){
+const mi=String(S.seo.meta||'').replace(/\D/g,''),ti=String(S.seo.tt||'').trim().replace(/[^A-Za-z0-9]/g,'');
+let x='';
+if(mi)x+='<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","'+mi+'");fbq("track","PageView");<\/script>';
+if(ti)x+='<script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=r+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("'+ti+'");ttq.page()}(window,document,"ttq");<\/script>';
+x+='<script>document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("a"):null;var h=t&&t.href?t.href:"";if(h.indexOf("wa.me")>-1||h.indexOf("api.whatsapp.com")>-1)ps_ev("Contact","whatsapp")},true);document.addEventListener("submit",function(){ps_ev("Lead","form")},true);function ps_ev(n,m){try{if(window.fbq)fbq("track",n);if(window.ttq)ttq.track(n==="Contact"?"Contact":"SubmitForm");if(window.gtag)gtag("event","generate_lead",{method:m})}catch(_){}}<\/script>';
+return x}
+
 function dl(){const blob=new Blob([buildHTML()],{type:'text/html'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 const sizeOf=()=>new Blob([buildHTML()]).size;
 const fmtSize=b=>b>1048576?(b/1048576).toFixed(2)+' MB':Math.round(b/1024)+' KB';
@@ -1408,7 +1416,7 @@ if(a==='ok'||a==='send'){const note=a==='send'?(($('#acm [data-accn]')||{}).valu
 if(apiUrl())fetch(apiUrl()+'/api/ref/'+r).then(x=>x.json()).then(j=>{if(j.ok)setTimeout(()=>toast(`هلا فيك! ${j.name?'صديقك '+j.name+' دعاك — ':''}${j.friend?'لك خصم '+j.friend+'% على أول مشروع 🎁':''}`),1600);else LS.d('ps_ref')}).catch(()=>{})}catch(e){}})();
 const ordExtra=()=>{const o={};if(CT)o._c=CT;const r=LS.g('ps_ref');if(r)o.ref=r;return o};
 
-function hashGate(){if(/^#account$/i.test(location.hash)){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>accOpen(),$('#ld')?1100:300);return}if(/^#review$/i.test(location.hash)){history.replaceState(null,'',location.pathname+location.search);setTimeout(rvOpen,$('#ld')?1100:300);return}if(/^#(admin|staff)$/i.test(location.hash)){history.replaceState(null,'',location.pathname+location.search);setTimeout(gate,$('#ld')?1100:0)}}
+function hashGate(){if(/^#account$/i.test(location.hash)){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>accOpen(),$('#ld')?1100:300);return}if(/^#review$/i.test(location.hash)){history.replaceState(null,'',location.pathname+location.search);setTimeout(rvOpen,$('#ld')?1100:300);return}if(/^#(admin|staff)$/i.test(location.hash)){history.replaceState(null,'',location.pathname+location.search);if(MODE==='server'){TOK='';MODE='';SS.d('ps_tok')}setTimeout(gate,$('#ld')?1100:0)}}
 addEventListener('hashchange',hashGate);
 function intro(){if(!on('intro')||RM||SS.g('ps_ld'))return;SS.s('ps_ld','1');HD='.75s';document.documentElement.style.setProperty('--hd',HD);const d=document.createElement('div');d.id='ld';d.innerHTML=`<img src="${logo()}" alt=""><i></i>`;document.body.appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),700)},950)}
 
@@ -1548,19 +1556,20 @@ const phone=c=>{let d=en(c).replace(/\D/g,'');if(/^05\d{8}$/.test(d))d='966'+d.s
 function stats(){const o={pending:0,paid:0,progress:0,done:0,cancelled:0,sales:0,today:0};const t0=new Date();t0.setHours(0,0,0,0);ORD.list.forEach(x=>{o[x.status]=(o[x.status]||0)+1;if(['paid','progress','done'].includes(x.status))o.sales+=priceNum(x.price);if(x.created_at>=t0)o.today++});return o}
 
 // ---------- الهيكل ----------
-const NAVS=[['home','الرئيسية',I.home],['orders','الطلبات',I.bag],['projects','المشاريع',I.kan],['invoices','الفواتير',I.doc],['clients','العملاء',I.usr],['calendar','التقويم والمناسبات',I.cal],['reports','التقارير',I.chart],['expenses','المصروفات',I.wal],['products','المنتجات والباقات',I.box],['coupons','الكوبونات والعروض',I.tag],['works','الأعمال',I.img],['content','تخصيص الموقع',I.pal],['look','الهوية والمظهر',I.star],['team','الموظفين والصلاحيات',I.usr],['settings','الإعدادات',I.gear]];
-let PCL=0;function panel(){const c=$('#cp');if(!c)return;if(!canPg(PG))PG=(NAVS.find(n=>canPg(n[0]))||['home'])[0];{const q=c.querySelector('.cedl');PCL=q?q.scrollTop:0}const ab=c.querySelector('.ab'),sy=ab?ab.scrollTop:0,dsy=$('#dr .drb')?$('#dr .drb').scrollTop:0;
+const NAVS=[['home','الرئيسية',I.home],['orders','الطلبات',I.bag],['projects','المشاريع',I.kan],['invoices','الفواتير',I.doc],['clients','العملاء',I.usr],['calendar','التقويم والمناسبات',I.cal],['reports','التقارير',I.chart],['marketing','التسويق',I.spark],['expenses','المصروفات',I.wal],['products','المنتجات والباقات',I.box],['coupons','الكوبونات والعروض',I.tag],['works','الأعمال',I.img],['content','تخصيص الموقع',I.pal],['look','الهوية والمظهر',I.star],['team','الموظفين والصلاحيات',I.usr],['settings','الإعدادات',I.gear]];
+let PCL=0;function panel(){const c=$('#cp');if(!c)return;if(!canPg(PG))PG=(NAVS.find(n=>canPg(n[0]))||['home'])[0];{const q=c.querySelector('.cedl');PCL=q?q.scrollTop:0}const ab=c.querySelector('.ab'),sy=ab?ab.scrollTop:0,dsy=$('#dr .drb')?$('#dr .drb').scrollTop:0,asbT=(c.querySelector('.asb')||{scrollTop:0}).scrollTop,sbnT=(c.querySelector('.sbn')||{scrollTop:0}).scrollTop;
 const pjl=BIZ().prj.filter(p=>p.stage!=='done'&&dDiff(p.due)!=null&&dDiff(p.due)<0).length,ivn=IV().list.filter(v=>{const c=invCalc(v);return c.st!=='void'&&c.st!=='draft'&&c.due>0}).length,nw=ORD.list.filter(o=>o.status==='pending').length,title=(NAVS.find(n=>n[0]===PG)||NAVS[0])[1];let body='';try{body=PAGES[PG]()}catch(e){console.error(e);body=CARD('حدث خطأ','',`<p>${esc(e.message)}</p>`)}
 c.innerHTML=`<aside class="asb ${SBO?'o':''}"><div class="sbh"><img src="${logo()}" alt=""><div><b>${esc(S.brand)}</b><small>لوحة التحكم</small></div></div>${can('site')?`<button class="sbst ${isDirty()?'on':''}" id="sbst" data-a="${isDirty()?'pub':'preview'}"><span class="dotl"></span><span><b>${isDirty()?'تعديلات بانتظار النشر':'الموقع محدّث'}</b><small>${isDirty()?'اضغط للحفظ والنشر':'اضغط لمعاينة الموقع'}</small></span></button>`:''}<nav class="sbn">${(()=>{const i=NAVS.findIndex(n=>n[0]==='products'),j=NAVS.findIndex(n=>n[0]==='team'),g=(l,L)=>{const h=L.filter(n=>canPg(n[0])).map(nb).join('');return h?`<div class="sbl">${l}</div>${h}`:''};return g('إدارة الأعمال',NAVS.slice(0,i))+g('الموقع',NAVS.slice(i,j))+g('الإدارة',NAVS.slice(j))})()}</nav><div class="sbf"><div class="sbu"><i>${esc((UNAME||'م').slice(0,1))}</i><div><b>${esc(UNAME||(isOwner()?'المالك':'موظف'))}</b><small>${isOwner()?'صلاحيات كاملة':'حساب موظف'}</small></div></div><button data-a="preview">${I.eye}<span>معاينة الموقع</span></button><button data-a="out">${I.out}<span>تسجيل الخروج</span></button></div></aside><div class="sbk" data-a="sbclose"></div>
 <div class="am"><header class="atb"><button class="ic amb" data-a="sbopen" aria-label="القائمة">${I.mn}</button><h1>${title}</h1><button class="qsb" data-a="qk">${I.srch}<span>ابحث أو انتقل بسرعة…</span><kbd>Ctrl K</kbd></button><span id="syb" class="syb"></span>${can('site')?`<span class="dirty ${isDirty()?'on':''}" id="dty">${isDirty()?'تعديلات غير منشورة':'كل التعديلات منشورة'}</span>`:''}<div class="atba"><button class="abtn" data-a="preview" title="معاينة">${I.eye}<span>معاينة</span></button>${can('site')?`<button class="abtn" data-a="dl" title="تنزيل الملف">${I.dl}<span>تنزيل الملف</span></button><button class="abtn pri" data-a="pub">${I.up}<span>حفظ ونشر</span></button>`:''}</div></header>${note?`<div class="anote ${noteT}">${note}<button class="x" data-a="nx" aria-label="إغلاق">✕</button></div>`:''}<main class="ab ${PG==='content'?'abw':''}"><div class="abi">${body}</div></main></div>${DRW?drawerH():''}`;
 function nb([k,t,ic]){return `<button data-pg="${k}" class="${PG===k?'on':''}">${ic}<span>${t}</span>${k==='orders'&&nw?`<em>${nw}</em>`:''}${k==='projects'&&pjl?`<em class="ivb" style="background:#ff8f8f">${pjl}</em>`:''}${k==='invoices'&&ivn?`<em class="ivb">${ivn}</em>`:''}</button>`}
-const ocl=PCL;const nab=c.querySelector('.ab');if(nab)nab.scrollTop=sy;const ncl=c.querySelector('.cedl');if(ncl)ncl.scrollTop=ocl;const nd=$('#dr .drb');if(nd)nd.scrollTop=dsy;pvSync();ivFit();syBadge()}
+const ocl=PCL;const nab=c.querySelector('.ab');if(nab)nab.scrollTop=sy;{const a1=c.querySelector('.asb');if(a1)a1.scrollTop=asbT;const s1=c.querySelector('.sbn');if(s1)s1.scrollTop=sbnT}const ncl=c.querySelector('.cedl');if(ncl)ncl.scrollTop=ocl;const nd=$('#dr .drb');if(nd)nd.scrollTop=dsy;pvSync();ivFit();syBadge()}
 function markDirty(){const d=$('#dty'),x=isDirty();if(d){d.classList.toggle('on',x);d.textContent=x?'تعديلات غير منشورة':'كل التعديلات منشورة'}const sb=$('#sbst');if(sb){sb.classList.toggle('on',x);sb.dataset.a=x?'pub':'preview';sb.querySelector('b').textContent=x?'تعديلات بانتظار النشر':'الموقع محدّث';sb.querySelector('small').textContent=x?'اضغط للحفظ والنشر':'اضغط لمعاينة الموقع'}clearTimeout(DRAFTT);DRAFTT=setTimeout(saveDraft,900)}
 function saveDraft(){if(!isDirty()){LS.d('ps_draft');return}if(!LS.s('ps_draft',JSON.stringify({t:Date.now(),s:S}))&&!window._dw){window._dw=1;toast('المسودة كبيرة على الحفظ التلقائي — انشر تعديلاتك قريباً',true)}}
 function readDraft(){try{const d=JSON.parse(LS.g('ps_draft')||'null');if(d&&d.s&&JSON.stringify(d.s)!==PUB&&JSON.stringify(d.s)!==JSON.stringify(S))return d}catch(e){}return null}
 
 // ---------- الصفحات ----------
 const PAGES={
+marketing(){return mktH()},
 team(){return teamH()},
 home(){if(!isOwner())return staffHome();const st=stats(),con=MODE==='server'&&apiUrl(),dash=v=>con?v:'—';const prods=S.products.groups.reduce((a,g)=>a+g.items.length,0),nopay=S.products.groups.reduce((a,g)=>a+g.items.filter(i=>!i.quote&&!isUrl(i.pay)).length,0);
 const hr=new Date().getHours(),hi=hr<12?'صباح الخير':'مساء الخير';
@@ -1641,7 +1650,7 @@ sections(){return CARD('إظهار وإخفاء الأقسام','الأقسام 
 look(){return CARD('الاسم والشعار','',`${F('اسم الاستوديو','brand')}<label class="f"><span>الشعار</span><div class="lgo"><img src="${logo()}" alt="">${S.logo?`<button class="abtn sm" data-a="clr:logo">${I.ref}استعادة الشعار الأصلي</button>`:''}</div><label class="upb">${I.up}رفع شعار جديد<input type="file" accept="image/*" data-up="logo" hidden></label><small class="hint">يُفضّل PNG بخلفية شفافة. يظهر في القائمة والواجهة والفوتر وأيقونة المتصفح.</small></label>`)
 +CARD('الألوان','اللون الأساسي يغيّر لون الموقع كامل (الأزرار، التوهجات، الحدود).',`<div class="fg2">${CO('اللون الأساسي','c1','#69a081')}${CO('لون النصوص','c2','#faf8ee')}</div>`)
 +CARD('روابط القائمة','',`<div class="fg3">${S.nav.map((t,i)=>F('رابط '+ar(i+1),'nav.'+i)).join('')}</div>`)},
-settings(){const u=apiUrl();return cbSetH()+mailSetH()+CARD(`${I.wa} قوالب ردود واتساب`,'تستخدمها من المشاريع والفواتير والتذكير. الكلمات بين { } تتعبى تلقائياً.',`<div class="chips" style="margin-bottom:.8rem">${['{الاسم}','{المشروع}','{رقم_الفاتورة}','{المبلغ}','{المتبقي}','{التعديلات_المتبقية}','{رابط_التقييم}','{الموقع}'].map(x=>`<button type="button" data-a="copy:${x}">${x}</button>`).join('')}</div>${BIZ().tpl.map((t,i)=>`<div class="lit"><div class="lith"><b>${esc(t.n)||'قالب'}</b><div class="rt"><button class="ib dl" data-a="tplrm:${i}" title="حذف">${I.trash}</button></div></div><label class="f"><span>اسم القالب</span><input data-tpl="${i}.n" value="${esc(t.n)}"></label><label class="f"><span>النص</span><textarea data-tpl="${i}.t">${esc(t.t)}</textarea></label></div>`).join('')}<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="abtn" data-a="tpladd">${I.plus}إضافة قالب</button><button class="abtn" data-a="tplreset">${I.ref}استرجاع القوالب الأصلية</button></div>`)
+settings(){return settingsH()},settingsAll(){const u=apiUrl();return cbSetH()+mailSetH()+CARD(`${I.wa} قوالب ردود واتساب`,'تستخدمها من المشاريع والفواتير والتذكير. الكلمات بين { } تتعبى تلقائياً.',`<div class="chips" style="margin-bottom:.8rem">${['{الاسم}','{المشروع}','{رقم_الفاتورة}','{المبلغ}','{المتبقي}','{التعديلات_المتبقية}','{رابط_التقييم}','{الموقع}'].map(x=>`<button type="button" data-a="copy:${x}">${x}</button>`).join('')}</div>${BIZ().tpl.map((t,i)=>`<div class="lit"><div class="lith"><b>${esc(t.n)||'قالب'}</b><div class="rt"><button class="ib dl" data-a="tplrm:${i}" title="حذف">${I.trash}</button></div></div><label class="f"><span>اسم القالب</span><input data-tpl="${i}.n" value="${esc(t.n)}"></label><label class="f"><span>النص</span><textarea data-tpl="${i}.t">${esc(t.t)}</textarea></label></div>`).join('')}<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="abtn" data-a="tpladd">${I.plus}إضافة قالب</button><button class="abtn" data-a="tplreset">${I.ref}استرجاع القوالب الأصلية</button></div>`)
 +CARD(`${I.chart} الهدف الشهري`,'يظهر في الرئيسية مع نسبة الإنجاز',`<label class="f"><span>الهدف (ر.س)</span><input data-bzg inputmode="numeric" value="${esc(BIZ().goal||'')}" placeholder="مثال: 10000"></label>`)
 +CARD(`${I.star} رابط طلب التقييم`,'أرسله لعملائك، يفتح لهم نافذة تقييم في موقعك والتقييم يوصلك واتساب.',`<div class="row"><code class="cpy" data-a="copy:${esc(siteUrl())}#review" style="padding:.6rem .9rem;flex:1;text-align:left">${esc(siteUrl())}#review</code></div>`)
 +CARD(`${I.cloud} ربط استقبال الطلبات`,'خدمة مجانية على Cloudflare تحفظ طلبات العملاء وتعرضها في صفحة الطلبات.',`<div class="row">${F('رابط خدمة الطلبات (Worker)','api',{v:'url',ph:'https://plant-studio-orders.xxxx.workers.dev',dir:'ltr'})}<button class="abtn" data-a="ping" style="margin-bottom:.9rem">${I.ref}اختبار الاتصال</button></div><div id="pgr">${window._ping||''}</div>
@@ -1657,7 +1666,7 @@ settings(){const u=apiUrl();return cbSetH()+mailSetH()+CARD(`${I.wa} قوالب 
 <p class="hint" style="margin-top:.8rem">بعد الربط، يصير رمز الدخول للوحة هو <b>ADMIN_PASSWORD</b> اللي حطيته في Cloudflare. الرمز يتحقق منه الخادم، وما يقدر أحد يشوف الطلبات بدونه.</p></details>`)
 +CARD(`${I.lock} رابط الدخول السري`,'افتح هذا الرابط واحفظه في المفضلة، يفتح لك نافذة دخول الموظفين مباشرة.',`<div class="row"><code class="cpy" data-a="copy:${esc(location.origin.startsWith('http')?location.origin+location.pathname:'https://username.github.io/')}#admin" style="padding:.6rem .9rem;flex:1;text-align:left">${esc(location.origin.startsWith('http')?location.origin+location.pathname:'رابط-موقعك/')}#admin</code></div><small class="hint">اضغط على الرابط لنسخه.</small>`)
 +CARD(`${I.link} الدفع عبر نال باي`,'',`<p style="opacity:.75;font-size:.9rem;line-height:1.9">كل باقة لها رابط دفع خاص من حسابك في نال باي. من <b>المنتجات والباقات ← تعديل</b> الصق رابط الدفع في خانة «رابط الدفع». العميل بعد ما يسجّل طلبه يطلع له زر «ادفع الآن» يوديه لصفحة الدفع مباشرة. تأكيد الدفع يوصلك من نال باي، وبعدها غيّر حالة الطلب إلى «مدفوع».</p>`)
-+CARD('المشاركة ومحركات البحث','هذي اللي تظهر لما ينرسل رابط موقعك في واتساب أو يظهر في Google.',`${F('وصف الموقع','seo.desc',{ta:1,ph:S.contact.about})}${F('معرّف Google Analytics (GA4)','seo.ga',{dir:'ltr',ph:'G-XXXXXXXXXX',h:'من Google Analytics ← Admin ← Data streams. اتركه فاضي إذا ما تبي تتبع الزيارات.'})}${F('رمز التحقق من Search Console','seo.gsv',{dir:'ltr',ph:'google-site-verification=...',h:'من Search Console ← إضافة موقع ← HTML tag. الصق السطر كامل أو قيمة content بس.'})}${F('رابط صورة المشاركة','seo.img',{v:'url',dir:'ltr',h:'ارفع صورة (1200×630) على مستودع GitHub نفسه والصق رابطها هنا، مثل https://username.github.io/og.png'})}`)
++CARD('المشاركة ومحركات البحث','هذي اللي تظهر لما ينرسل رابط موقعك في واتساب أو يظهر في Google.',`${F('وصف الموقع','seo.desc',{ta:1,ph:S.contact.about})}${F('معرّف Google Analytics (GA4)','seo.ga',{dir:'ltr',ph:'G-XXXXXXXXXX',h:'من Google Analytics ← Admin ← Data streams. اتركه فاضي إذا ما تبي تتبع الزيارات.'})}${F('رمز التحقق من Search Console','seo.gsv',{dir:'ltr',ph:'google-site-verification=...',h:'من Search Console ← إضافة موقع ← HTML tag. الصق السطر كامل أو قيمة content بس.'})}${F('معرّف Meta Pixel (فيسبوك وإنستقرام)','seo.meta',{dir:'ltr',ph:'1234567890',h:'من Meta Events Manager ← Data sources ← Pixel ID. أرقام فقط.'})}${F('معرّف TikTok Pixel','seo.tt',{dir:'ltr',ph:'CXXXXXXXXXXXX',h:'من TikTok Events Manager ← Web events ← Pixel ID.'})}${F('رابط صورة المشاركة','seo.img',{v:'url',dir:'ltr',h:'ارفع صورة (1200×630) على مستودع GitHub نفسه والصق رابطها هنا، مثل https://username.github.io/og.png'})}`)
 +CARD('النسخ الاحتياطي','احفظ نسخة من كل محتوى الموقع على جهازك، واسترجعها وقت ما تحتاج.',`<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="abtn" data-a="bk">${I.save}تنزيل نسخة احتياطية</button><label class="abtn" style="cursor:pointer">${I.up}استعادة نسخة<input type="file" accept=".json,application/json" data-restore hidden></label>${LS.g('ps_draft')?`<button class="abtn dng" data-a="draftdel">${I.trash}حذف المسودة المحفوظة</button>`:''}</div>`)
 +CARD('حجم الموقع','',sizeH())}};
 const CONTENT={
@@ -1752,12 +1761,69 @@ const IST={draft:['مسودة','c-gray'],sent:['مرسلة','c-blue'],partial:['
 // ===================== الصلاحيات والموظفين =====================
 let ROLE=SS.g('ps_role')||'owner',PERMS=(()=>{try{return JSON.parse(SS.g('ps_perms')||'null')}catch(e){return null}})(),UNAME=SS.g('ps_uname')||'';
 const PERM_L={orders:'الطلبات',projects:'المشاريع',invoices:'الفواتير والكاش باك',clients:'العملاء',calendar:'التقويم',reports:'التقارير',expenses:'المصروفات',site:'محتوى الموقع والمنتجات'};
-const PG_PERM={orders:'orders',projects:'projects',invoices:'invoices',clients:'clients',calendar:'calendar',reports:'reports',expenses:'expenses',products:'site',coupons:'site',works:'site',content:'site',look:'site',settings:'owner',team:'owner'};
+const PG_PERM={orders:'orders',projects:'projects',invoices:'invoices',clients:'clients',calendar:'calendar',reports:'reports',expenses:'expenses',products:'site',coupons:'site',works:'site',content:'site',look:'site',settings:'owner',team:'owner',marketing:'owner'};
 const isOwner=()=>ROLE!=='staff';
 const can=p=>isOwner()||(!!PERMS&&PERMS.includes(p));
 const canPg=k=>{const p=PG_PERM[k];if(!p)return true;if(p==='owner')return isOwner();return can(p)};
 let TEAM={list:[],loaded:false,edit:null,err:''};
 async function teamLoad(){if(!syOn()||!isOwner())return;try{const j=await apiCall('/api/staff');TEAM.list=j.staff||[];TEAM.loaded=true;TEAM.err=''}catch(x){TEAM.err=x.message}if(PG==='team')panel()}
+function mktH(){
+const seo=S.seo||{},now=Date.now(),D=864e5,L=(ORD.list||[]).map(o=>Object.assign({},o,{_t:+new Date(o.created_at)||0}));
+const last=L.filter(o=>o._t>=now-30*D).length,prev=L.filter(o=>o._t>=now-60*D&&o._t<now-30*D).length;
+const paid=L.filter(o=>['paid','progress','done'].includes(o.status)).length,pend=L.filter(o=>o.status==='pending').length;
+const conv=L.length?Math.round(paid/L.length*100):0;
+const bkOk=(+LS.g('ps_bkt')||0)>now-7*D;
+const has=k=>!!String(seo[k]||'').trim();
+const chk=[
+ ['Google Analytics (GA4)',has('ga'),'يتابع الزيارات ومصادرها','settings'],
+ ['Meta Pixel (فيسبوك وإنستقرام)',has('meta'),'يقيس الإعلانات والتحويلات','settings'],
+ ['TikTok Pixel',has('tt'),'يقيس إعلانات تيك توك','settings'],
+ ['التحقق من Search Console',has('gsv'),'يخلي الموقع يظهر في نتائج قوقل','settings'],
+ ['وصف الموقع لمحركات البحث',has('desc'),'يظهر تحت الرابط في النتائج','settings'],
+ ['صورة المشاركة',has('img'),'الصورة اللي تظهر لما ينرسل الرابط','settings'],
+ ['رقم واتساب الموقع',!!waNum(),'زر التواصل يوصل للعميل','settings'],
+ ['نسخة احتياطية حديثة',bkOk,'نزّلها مرة كل أسبوع','bk']
+];
+const tips=[];
+if(!has('ga'))tips.push(['ركّب GA4','بدون تتبع ما تعرف من وين يجيك الزوار. أضف معرّف GA4 من الإعدادات.','go:settings','ركّبه']);
+if(!has('meta'))tips.push(['ركّب Meta Pixel','لو تعلن على فيسبوك أو إنستقرام، البكسل يقيس الطلبات ويحسن الاستهداف.','go:settings','ركّبه']);
+if(!has('tt'))tips.push(['ركّب TikTok Pixel','إذا تنشر إعلانات تيك توك، بدونه ما تعرف وش يحوّل.','go:settings','ركّبه']);
+if(!has('gsv'))tips.push(['وثّق الموقع في Search Console','يخليه يظهر في نتائج قوقل ويكشف أخطاء الفهرسة.','go:settings','ركّبه']);
+if(!has('desc'))tips.push(['اكتب وصف للموقع','الوصف يرفع نسبة النقر من نتائج البحث.','go:settings','اكتبه']);
+if(!bkOk)tips.push(['نزّل نسخة احتياطية','ما نزلت نسخة من أسبوع. سوّها الحين.','bk','نزّل النسخة']);
+if(pend)tips.push([pend+' طلب ينتظر رد','الرد السريع يرفع التحويل. ابدأ بالطلبات الجديدة.','go:orders','افتح الطلبات']);
+if(L.length>=5&&conv<30)tips.push(['نسبة التحويل منخفضة','أقل من ثلث الطلبات تحوّلت لمدفوعة. راجع الأسعار وخطوات الدفع.','go:orders','شوف الطلبات']);
+if(prev&&last<prev)tips.push(['الطلبات تراجعت','طلبات آخر ٣٠ يوم أقل من اللي قبلها. جرّب عرض أو كوبون، أو شارك أعمالك الجديدة.','go:coupons','افتح الكوبونات']);
+if(!tips.length)tips.push(['الأساسيات جاهزة','الخطوة الجاية: تراجع هذي الصفحة كل أسبوع وتتابع الأرقام.','','']);
+const cell=(l,v,s)=>`<div style="background:rgba(255,255,255,.04);border-radius:12px;padding:.8rem"><small>${l}</small><div><b style="font-size:1.4rem">${v}</b></div>${s?`<small>${s}</small>`:''}</div>`;
+const stats=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem">${cell('طلبات آخر ٣٠ يوم',last,prev?`${last>=prev?'▲':'▼'} قبلها ${prev}`:'')}${cell('إجمالي الطلبات',L.length,'')}${cell('نسبة التحويل لمدفوع',conv+'%',`${paid} طلب مدفوع`)}${cell('تنتظر رد',pend,pend?'ابدأ بالرد عليها':'ما فيه شي معلّق')}</div>`;
+const rows=chk.map(([t,ok,d,act])=>`<div class="tmr"><i>${ok?'✓':'!'}</i><div><b>${esc(t)}</b><small>${esc(d)}</small></div><div class="bdgs">${ok?'<span class="chip gr">مركّب</span>':'<span class="chip warn">ناقص</span>'}</div>${ok?'':`<button class="abtn sm" data-a="${act==='bk'?'bk':'go:'+act}">${act==='bk'?'نزّلها':'ركّبه'}</button>`}</div>`).join('');
+const tipHtml=tips.map(([t,d,a,l])=>`<div class="tmr"><i>★</i><div><b>${esc(t)}</b><small>${esc(d)}</small></div>${a?`<button class="abtn sm" data-a="${esc(a)}">${esc(l)}</button>`:''}</div>`).join('');
+return CARD('الأرقام','أرقام الطلبات من موقعك. أرقام الزيارات والإعلانات تجي في المرحلة الثانية بعد ربط المنصات.',stats)
++CARD('جاهزية التسويق','اللي مركّب وشو الناقص',rows)
++CARD('توصيات تطلعها لك','مبنية على أرقامك وإعداداتك، مرتبة من الأهم',tipHtml);
+}
+
+let SETG=null;
+const SGRP=[
+ ['site','الموقع ومحتواه','الاسم والشعار والألوان، والأقسام والنصوص','الاسم والشعار|الألوان|الواجهة|الخدمات|كيف نشتغل|شركاء|آراء|الأسئلة|الاعتماد|بيانات التواصل|حسابات التواصل|عناصر|نافذة الطلب|محتوى القسم|إظهار وإخفاء|روابط القائمة'],
+ ['orders','الطلبات والربط','واتساب، الإيميل، الدفع، والربط مع برامج ثانية','واتساب|رابط طلب التقييم|ربط استقبال|الإيميل|نال باي|التحويل البنكي|ربط برامج'],
+ ['invoices','الفواتير والعقود','الترقيم ونصوص الفاتورة وبنود العقد والكاش باك','الطرف الأول|الترقيم|نصوص الفاتورة|بنود العقد|للفواتير|الكاش باك'],
+ ['marketing','التسويق والأهداف','محركات البحث والأهداف والإحصائيات','المشاركة ومحركات|الأرقام|جاهزية التسويق|توصيات|جاهزية موقعك|الهدف'],
+ ['system','النظام والأمان','رابط الدخول والنسخ الاحتياطي وحجم الموقع','رابط الدخول|النسخ الاحتياطي|حجم الموقع'],
+];
+function waIntCard(){return CARD(`${I.wa} ربط واتساب ببرنامج ثاني`,'اختياري. لو تبي تربط واتساب ببرنامج ثاني (CRM أو أتمتة)، الصق المفتاح أو الرابط هنا، وإذا ما تحتاجه اتركه فاضي.',F('مفتاح API أو رابط الـ Webhook','contact.waApi',{dir:'ltr',ph:'https://...',h:'من البرنامج اللي تربطه. ما يتشارك مع أحد.'}))}
+function settingsH(){
+ const parts=PAGES.settingsAll().split(/(?=<section class="acd")/).filter(Boolean);
+ parts.push(waIntCard());
+ const bk={};SGRP.forEach(g=>bk[g[0]]=[]);
+ parts.forEach(p=>{const m=/<h3>([\s\S]*?)<\/h3>/.exec(p),t=m?m[1].replace(/<[^>]+>/g,'').trim():'';let k='site';for(const g of SGRP){if(new RegExp(g[3]).test(t)){k=g[0];break}}bk[k].push(p)});
+ if(!SETG||!bk[SETG]){
+  return `<style>.sgt{display:flex;gap:.8rem;align-items:flex-start;text-align:right;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:1rem;cursor:pointer;font:inherit;color:#f2f5f3;width:100%}.sgt:hover{border-color:#7fb596}.sgt i{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(127,181,150,.14);color:#9fd0b3}.sgt b{display:block;margin-bottom:.2rem}.sgt small{display:block;opacity:.75;line-height:1.6}.sgt em{font-style:normal;font-size:.8rem;opacity:.7}.sgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}</style><div class="sgg">${SGRP.map(g=>`<button type="button" class="sgt" data-a="${g[0]==='site'?'go:content':'setg:'+g[0]}"><i>${g[0]==='site'?I.pal:g[0]==='orders'?I.cloud:g[0]==='invoices'?I.doc:g[0]==='marketing'?I.chart:I.lock}</i><div><b>${g[1]}</b><small>${g[2]}</small><em>${g[0]==='site'?'افتح صفحة تخصيص الموقع':bk[g[0]].length+' إعداد'}</em></div></button>`).join('')}</div>`;
+ }
+ const g=SGRP.find(x=>x[0]===SETG);
+ return `<div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem"><button type="button" class="abtn sm" data-a="setg:">رجوع للإعدادات</button><b>${g[1]}</b></div>`+bk[SETG].join('');
+}
 function teamH(){if(!syOn())return EMPTY(I.lock,'الموظفين يحتاجون الخادم','اربط خدمة الطلبات (Cloudflare) من الإعدادات وادخل بـ ADMIN_PASSWORD، بعدها تقدر تضيف موظفين.',`<button class="abtn pri" data-a="go:settings">الإعدادات</button>`);
 if(!TEAM.loaded&&!TEAM.err){teamLoad();return '<p style="opacity:.6">جارٍ التحميل...</p>'}
 const E=TEAM.edit,pf=E?E.perms:[];
@@ -1863,7 +1929,7 @@ async function mailSend(to,subject,title,text,cta){if(!syOn())return toast('ار
 
 // ===================== تشغيل اللوحة والإجراءات =====================
 function setRole(r,p,n){ROLE=r==='staff'?'staff':'owner';PERMS=ROLE==='staff'?(Array.isArray(p)?p:[]):null;UNAME=n||'';SS.s('ps_role',ROLE);SS.s('ps_perms',JSON.stringify(PERMS));SS.s('ps_uname',UNAME)}
-async function adminBoot(){try{const r=await fetch(apiUrl()+'/api/ping');const j=await r.json().catch(()=>({}));PING2=j&&j.v>=2?j:{old:true}}catch(e){PING2={old:true}}
+async function adminBoot(){try{const r=await fetch(apiUrl()+'/api/ping');const j=await r.json().catch(()=>({}));PING2=j&&j.v>=3?j:{old:true}}catch(e){PING2={old:true}}
 if(PING2.old){if(isOwner())say('ملف الـ Worker عندك قديم — ارفع ملف worker.js الجديد على Cloudflare عشان تشتغل المزامنة والموظفين وحسابات العملاء والكاش باك.','warn');return}
 try{const j=await apiCall('/api/me');setRole(j.role,j.perms,j.name||UNAME)}catch(e){if(e.message==='auth')return}
 panel();syRun();cuLoad(true);if(isOwner())teamLoad();bkNag()}
@@ -1892,7 +1958,7 @@ if(a==='tmcancel'){TEAM.edit=null;panel();return true}
 if(a==='tmsave'){const E=TEAM.edit;if(!E)return true;if(!E.id&&String(E.password||'').length<6){toast('كلمة المرور ٦ أحرف أو أكثر',true);return true}b.disabled=true;try{await apiCall('/api/staff',{method:'POST',body:JSON.stringify(E)});toast('تم حفظ الموظف ✓');TEAM.edit=null;await teamLoad()}catch(x){if(x.message!=='auth')toast(x.message,true);b.disabled=false}panel();return true}
 if(a==='tmdel'){if(!(await ask('حذف هذا الموظف نهائياً؟ يطلع من اللوحة فوراً.','حذف',true)))return true;try{await apiCall('/api/staff/'+parts[1]+'/delete',{method:'POST',body:'{}'});TEAM.edit=null;toast('تم حذف الموظف');await teamLoad()}catch(x){if(x.message!=='auth')toast(x.message,true)}panel();return true}
 if(a==='cbmax'){const v=ivCur();if(!v)return true;const cu=cuBy(v.phone),c=invCalc(Object.assign({},v,{cbUse:'0'}));if(!cu)return true;v.cbUse=String(Math.floor(Math.min(cu.balance,(c.feesA-c.refD)*CBC().maxUse/100)*100)/100);v.updated=Date.now();invSave();panel();return true}
-if(a==='ping2'){PING2=null;await adminBoot();panel();return true}
+if(a==='ping2'){PING2=null;await adminBoot();panel();return true}if(a==='setg'){SETG=parts[1]||null;panel();return true}
 if(a==='gascopy'){try{await navigator.clipboard.writeText(GAS);toast('تم نسخ الكود ✓')}catch(x){toast('انسخه يدوياً',true)}return true}
 if(a==='mtest'){const to=(($('#cp [data-mt]')||{}).value||'').trim();if(!to){toast('اكتب إيميل',true);return true}await mailSend(to,'تجربة إيميل '+S.brand,'الإيميل شغّال ✅','هذي رسالة تجربة من لوحة تحكم '+S.brand+'.\nإذا وصلتك، معناه الربط تمام.');return true}
 if(a==='ivmail'){const v=IV().list.find(x=>x.id===parts[1]);if(!v)return true;const c=invCalc(v);if(!(await ask(`إرسال إيميل بملخص الفاتورة ${v.no} إلى ${v.email}؟`,'إرسال',false)))return true;
@@ -2131,7 +2197,7 @@ document.addEventListener('keydown',e=>{if(NP&&e.key==='Enter'&&e.target.dataset
 
 function prjBoard(q){const A=BIZ().prj.filter(p=>!q||nrm(p.title+' '+p.client).includes(q)),L=PJF==='all'?A:PJF==='active'?A.filter(p=>p.stage!=='done'):A.filter(p=>p.stage===PJF),ord=p=>{const n=dDiff(p.due);return n==null?9999:n};L.sort((a,b)=>ord(a)-ord(b));
 const seg=(k,t,col,n)=>`<button type="button" class="${PJF===k?'on':''}" style="--c:${col}" data-a="pjf:${k}"><b>${n}</b><small>${t}</small></button>`;
-return `<div class="pjpipe">${seg('active','الشغّالة','#69a081',A.filter(p=>p.stage!=='done').length)}${PST.map(([k,t,col])=>seg(k,t,col,A.filter(p=>p.stage===k).length)).join('')}${seg('all','الكل','#9aa69f',A.length)}</div>
+return `<style>.pjpipe{display:flex!important;flex-wrap:wrap;gap:.5rem;overflow:visible!important}.pjg{display:flex!important;flex-direction:column;gap:.6rem}</style><div class="pjpipe">${seg('active','الشغّالة','#69a081',A.filter(p=>p.stage!=='done').length)}${PST.map(([k,t,col])=>seg(k,t,col,A.filter(p=>p.stage===k).length)).join('')}${seg('all','الكل','#9aa69f',A.length)}</div>
 <div class="pjg" style="margin-top:1rem">${L.map(prjCard).join('')||`<div class="pjemp">${EMPTY(I.kan,A.length?'ما فيه مشاريع في هذي المرحلة':'ما عندك مشاريع بعد',A.length?'اختر مرحلة ثانية من فوق.':'أنشئ مشروع جديد، أو ابدأ مشروع من أي فاتورة أو طلب.',A.length?'':`<button class="abtn pri" data-a="pjnew">${I.plus}مشروع جديد</button>`)}</div>`}</div>`}
 function clRows(){let C=clientsAll();const q=nrm(CLQ.q).trim();if(q)C=C.filter(x=>nrm(x.name+' '+x.contact).includes(q));const so={last:(a,b)=>b.last-a.last,paid:(a,b)=>b.paid-a.paid,due:(a,b)=>b.due-a.due,name:(a,b)=>String(a.name).localeCompare(b.name,'ar')}[CLQ.s]||((a,b)=>b.last-a.last);C.sort(so);window._CL=C;
 if(!C.length)return EMPTY(I.usr,q?'لا توجد نتائج':'ما عندك عملاء بعد',q?'جرّب اسم أو رقم ثاني.':'أول ما يطلب عميل من الموقع أو تسوي له فاتورة، يظهر هنا مع كل تعاملاته.');
@@ -2360,6 +2426,7 @@ if(a==='bk'){LS.s('ps_bkt',String(Date.now()));const s=JSON.stringify({ps_backup
 if(a==='draftuse'){const d=readDraft();if(d){S=mig(d.s);site();note='';say('تمت استعادة المسودة. راجعها ثم اضغط «حفظ ونشر».');markDirty()}return}
 if(a==='draftdel'){LS.d('ps_draft');note='';toast('تم حذف المسودة');return panel()}
 if(a==='dl'){dl();PUB=JSON.stringify(S);LS.d('ps_draft');return say('تم تنزيل index.html محدّثاً ✓ — ارفعه على GitHub مكان الملف القديم ليظهر للزوار.')}
+if(a==='pub'&&apiUrl()&&MODE==='server'){say('جارٍ النشر...');try{const r=await fetch(apiUrl()+'/api/site',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({_t:TOK,data:S})});const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.message||'فشل الحفظ');S._v=j.v;PUB=JSON.stringify(S);LS.d('ps_draft');return say('تم النشر ✓ التعديلات ظاهرة للزوار الحين، ما تحتاج ترفع الملف.')}catch(x){return say('تعذّر النشر: '+esc(x.message||'خطأ'),'err')}}
 if(a==='pub'){say('جارٍ النشر...');try{const A=window.claude&&await claude.use('artifact');if(!A){dl();PUB=JSON.stringify(S);LS.d('ps_draft');return say('تم تنزيل index.html محدّثاً ✓ — ارفعه على GitHub مكان الملف القديم ليظهر للزوار.')}
 await A.publish(buildHTML());PUB=JSON.stringify(S);LS.d('ps_draft');say('تم النشر بنجاح ✓ التعديلات ظاهرة الآن للزوار.')}catch(x){say('تعذّر النشر: '+esc(x.code||x.message||'خطأ'),'err')}return}
 });
@@ -2372,6 +2439,7 @@ addEventListener('message',e=>{if(e.source!==window.parent||!e.data)return;if(e.
 document.addEventListener('click',e=>{const t=e.target.closest(SEL);if(!t||e.target.closest('#nv'))return;e.preventDefault();e.stopPropagation();parent.postMessage({ps:'pick',id:t.id},'*')},true);
 document.addEventListener('pointerover',e=>{const t=e.target.closest?e.target.closest(SEL):null;if(t===cur)return;if(cur)cur.classList.remove('pvh');cur=t;if(t)t.classList.add('pvh');place()});
 document.addEventListener('mouseleave',()=>{if(cur)cur.classList.remove('pvh');cur=null;place()});addEventListener('scroll',place,{passive:true})}
-if(ISPV){site();pvBoot()}else{intro();site();hashGate()}
+function loadRemote(){const u=apiUrl();if(!u||ISPV)return;fetch(u+'/api/site',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok||!j.data)return;if((+j.v||0)<=(+S._v||0)||$('#cp'))return;S=mig(j.data);S._v=j.v;PUB=JSON.stringify(S);site()}).catch(()=>{})}
+if(ISPV){site();pvBoot()}else{intro();site();loadRemote();hashGate()}
 
 </script></body></html>
