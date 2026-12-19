@@ -1135,7 +1135,7 @@ cert:{tag:'',title:'',text:'',badge:'',img:'',r0:'',r1:'',r2:'',idl:'',idv:'',bt
 contact:{wa:'',waLabel:'تواصل عبر الواتساب',msg:'',email:'',addr:'',hours:'',about:'',social:[]},
 products:{tag:'منتجاتنا',title:'منتجاتنا وباقاتنا',sub:'',groups:[]},
 order:{btn:'اطلب الآن',title:'إتمام الطلب',note:'الدفع يتم عبر صفحة دفع آمنة ومشفّرة.'},
-seo:{desc:'',img:'',ga:'',gsv:'',meta:'',tt:''},api:''};
+seo:{desc:'',img:'',ga:'',gsv:'',meta:'',tt:''},api:'',push:{pub:''}};
 function fill(t,d){for(const k in d){if(t[k]===undefined||t[k]===null)t[k]=clone(d[k]);else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object'&&!Array.isArray(t[k]))fill(t[k],d[k])}return t}
 function mig(s){s=s&&typeof s==='object'?s:{};fill(s,DEF);
 ['partners','services','works','reviews'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});
@@ -1807,7 +1807,7 @@ return CARD('الأرقام','أرقام الطلبات من موقعك. أرق�
 let SETG=null;
 const SGRP=[
  ['site','الموقع ومحتواه','الاسم والشعار والألوان، والأقسام والنصوص','الاسم والشعار|الألوان|الواجهة|الخدمات|كيف نشتغل|شركاء|آراء|الأسئلة|الاعتماد|بيانات التواصل|حسابات التواصل|عناصر|نافذة الطلب|محتوى القسم|إظهار وإخفاء|روابط القائمة'],
- ['orders','الطلبات والربط','واتساب، الإيميل، الدفع، والربط مع برامج ثانية','واتساب|رابط طلب التقييم|ربط استقبال|الإيميل|نال باي|التحويل البنكي|ربط برامج'],
+ ['orders','الطلبات والربط','واتساب، الإيميل، الدفع، والربط مع برامج ثانية','واتساب|رابط طلب التقييم|ربط استقبال|الإيميل|نال باي|التحويل البنكي|ربط برامج|إشعارات الجوال'],
  ['invoices','الفواتير والعقود','الترقيم ونصوص الفاتورة وبنود العقد والكاش باك','الطرف الأول|الترقيم|نصوص الفاتورة|بنود العقد|للفواتير|الكاش باك'],
  ['marketing','التسويق والأهداف','محركات البحث والأهداف والإحصائيات','المشاركة ومحركات|الأرقام|جاهزية التسويق|توصيات|جاهزية موقعك|الهدف'],
  ['system','النظام والأمان','رابط الدخول والنسخ الاحتياطي وحجم الموقع','رابط الدخول|النسخ الاحتياطي|حجم الموقع'],
@@ -1816,6 +1816,7 @@ function waIntCard(){return CARD(`${I.wa} ربط واتساب ببرنامج ث�
 function settingsH(){
  const parts=PAGES.settingsAll().split(/(?=<section class="acd")/).filter(Boolean);
  parts.push(waIntCard());
+ parts.push(pushCard());
  const bk={};SGRP.forEach(g=>bk[g[0]]=[]);
  parts.forEach(p=>{const m=/<h3>([\s\S]*?)<\/h3>/.exec(p),t=m?m[1].replace(/<[^>]+>/g,'').trim():'';let k='site';for(const g of SGRP){if(new RegExp(g[3]).test(t)){k=g[0];break}}bk[k].push(p)});
  if(!SETG||!bk[SETG]){
@@ -1958,7 +1959,8 @@ if(a==='tmcancel'){TEAM.edit=null;panel();return true}
 if(a==='tmsave'){const E=TEAM.edit;if(!E)return true;if(!E.id&&String(E.password||'').length<6){toast('كلمة المرور ٦ أحرف أو أكثر',true);return true}b.disabled=true;try{await apiCall('/api/staff',{method:'POST',body:JSON.stringify(E)});toast('تم حفظ الموظف ✓');TEAM.edit=null;await teamLoad()}catch(x){if(x.message!=='auth')toast(x.message,true);b.disabled=false}panel();return true}
 if(a==='tmdel'){if(!(await ask('حذف هذا الموظف نهائياً؟ يطلع من اللوحة فوراً.','حذف',true)))return true;try{await apiCall('/api/staff/'+parts[1]+'/delete',{method:'POST',body:'{}'});TEAM.edit=null;toast('تم حذف الموظف');await teamLoad()}catch(x){if(x.message!=='auth')toast(x.message,true)}panel();return true}
 if(a==='cbmax'){const v=ivCur();if(!v)return true;const cu=cuBy(v.phone),c=invCalc(Object.assign({},v,{cbUse:'0'}));if(!cu)return true;v.cbUse=String(Math.floor(Math.min(cu.balance,(c.feesA-c.refD)*CBC().maxUse/100)*100)/100);v.updated=Date.now();invSave();panel();return true}
-if(a==='ping2'){PING2=null;await adminBoot();panel();return true}if(a==='setg'){SETG=parts[1]||null;panel();return true}
+if(a==='ping2'){PING2=null;await adminBoot();panel();return true}if(a==='push'){try{if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw new Error('المتصفح ما يدعم الإشعارات، جرّب من تطبيق الموقع المثبّت');const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error('ما وافقت على الإشعارات من المتصفح');const pub=(S.push&&S.push.pub)||'';if(!pub)throw new Error('ضيف مفتاح VAPID العام في الإعدادات أول');const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(pub)});await apiCall('/api/push/sub',{method:'POST',body:JSON.stringify({sub:sub.toJSON()})});say('تم تفعيل الإشعارات على هذا الجهاز ✓')}catch(x){say('تعذّر التفعيل: '+esc(x.message||'خطأ'),'err')}return true}
+if(a==='setg'){SETG=parts[1]||null;panel();return true}
 if(a==='gascopy'){try{await navigator.clipboard.writeText(GAS);toast('تم نسخ الكود ✓')}catch(x){toast('انسخه يدوياً',true)}return true}
 if(a==='mtest'){const to=(($('#cp [data-mt]')||{}).value||'').trim();if(!to){toast('اكتب إيميل',true);return true}await mailSend(to,'تجربة إيميل '+S.brand,'الإيميل شغّال ✅','هذي رسالة تجربة من لوحة تحكم '+S.brand+'.\nإذا وصلتك، معناه الربط تمام.');return true}
 if(a==='ivmail'){const v=IV().list.find(x=>x.id===parts[1]);if(!v)return true;const c=invCalc(v);if(!(await ask(`إرسال إيميل بملخص الفاتورة ${v.no} إلى ${v.email}؟`,'إرسال',false)))return true;
@@ -2440,6 +2442,9 @@ document.addEventListener('click',e=>{const t=e.target.closest(SEL);if(!t||e.tar
 document.addEventListener('pointerover',e=>{const t=e.target.closest?e.target.closest(SEL):null;if(t===cur)return;if(cur)cur.classList.remove('pvh');cur=t;if(t)t.classList.add('pvh');place()});
 document.addEventListener('mouseleave',()=>{if(cur)cur.classList.remove('pvh');cur=null;place()});addEventListener('scroll',place,{passive:true})}
 function loadRemote(){const u=apiUrl();if(!u||ISPV)return;fetch(u+'/api/site',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok||!j.data)return;if((+j.v||0)<=(+S._v||0)||$('#cp'))return;S=mig(j.data);S._v=j.v;PUB=JSON.stringify(S);site()}).catch(()=>{})}
-if(ISPV){site();pvBoot()}else{intro();site();loadRemote();hashGate()}
+function regPWA(){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='icon-192.png';document.head.appendChild(a);const t=document.createElement('meta');t.name='theme-color';t.content='#69a081';document.head.appendChild(t);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function b64uToU8(s){const t=String(s||'').replace(/-/g,'+').replace(/_/g,'/');const bin=atob(t+'='.repeat((4-t.length%4)%4));return Uint8Array.from(bin,c=>c.charCodeAt(0))}
+function pushCard(){return CARD(`${I.wa} إشعارات الجوال`,'فعّلها من جوالك. تجيك إشعار لما يوصل طلب جديد، حتى لو الموقع مقفل. على الآيفون: أضف الموقع للشاشة الرئيسية من Safari أول.',F('مفتاح VAPID العام','push.pub',{dir:'ltr',ph:'B...',h:'المفتاح العام فقط. المفتاح الخاص يبقى في Cloudflare ولا تكتبه هنا.'})+`<div style="margin-top:.6rem"><button class="abtn sm" data-a="push">فعّل الإشعارات على هذا الجهاز</button></div>`)}
+if(ISPV){site();pvBoot()}else{intro();site();loadRemote();regPWA();hashGate()}
 
 </script></body></html>
