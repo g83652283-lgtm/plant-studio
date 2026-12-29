@@ -41,7 +41,7 @@ nav.sc2{background:rgba(9,12,10,.92)}
 .ic{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--cd);color:var(--s);display:inline-flex;align-items:center;justify-content:center;opacity:.8;transition:.2s}.ic:hover{opacity:1;border-color:var(--p)}
 #mb{display:none}
 /* hero */
-.hero{position:relative;overflow:hidden;padding:clamp(3rem,7vw,6rem) 0 4rem;background:radial-gradient(60% 50% at 25% 45%,rgba(var(--pr),.12),transparent 70%),linear-gradient(0deg,transparent 39px,rgba(var(--sr),.035) 40px),linear-gradient(90deg,transparent 39px,rgba(var(--sr),.035) 40px);background-size:cover,40px 40px,40px 40px}
+.hero{position:relative;overflow:hidden;padding:clamp(3rem,7vw,6rem) 0 4rem;background:radial-gradient(60% 50% at 25% 45%,rgba(var(--pr),.12),transparent 70%)}
 .gh{position:absolute;top:-.1em;left:0;right:0;text-align:center;font-size:clamp(5rem,20vw,17rem);font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(var(--pr),.14);pointer-events:none;letter-spacing:.05em;direction:ltr;z-index:1;-webkit-mask-image:radial-gradient(ellipse 34% 60% at 32% 55%,transparent 55%,#000 88%);mask-image:radial-gradient(ellipse 34% 60% at 32% 55%,transparent 55%,#000 88%)}
 .hg{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;position:relative;z-index:2}
 .eb{color:var(--p);font-size:1rem;opacity:.95;margin-bottom:.6rem}
@@ -1124,6 +1124,8 @@ html.pv #tt,html.pv .fab{display:none!important}
 html,body,*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0;height:0}
 /* شركاء النجاح: خانات بحجم موحد */
 .bn .bnt{margin-bottom:1.15rem}@media(max-width:600px){.bn .bnt{margin-bottom:.85rem}}
+/* مربعات خفيفة في خلفية الموقع */
+body{background-image:linear-gradient(rgba(var(--sr),.028) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--sr),.028) 1px,transparent 1px);background-size:64px 64px}
 .tk{gap:0}.tk>.tkw,.tk>span{flex:none;width:168px;height:84px;min-width:0;margin-right:18px;padding:10px 14px;justify-content:center;border-radius:16px;background:rgba(255,255,255,.34)}
 .tk>.tkw img{width:100%!important;height:100%!important;max-width:none;object-fit:contain}
 @media(max-width:600px){.tk>.tkw,.tk>span{width:108px;height:66px;margin-right:10px;padding:8px}.bn{padding:1rem 0}}
