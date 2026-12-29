@@ -1119,6 +1119,17 @@ html.pv #tt,html.pv .fab{display:none!important}
 #acm .acpr summary{cursor:pointer;font-size:.86rem;opacity:.75;margin-bottom:.8rem}
 @media(max-width:560px){#acm .acx{padding:1.2rem}#acm .acbl{grid-template-columns:1fr}}
 
+
+/* إخفاء شريط التمرير */
+html,body,*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0;height:0}
+/* شركاء النجاح: خانات بحجم موحد */
+.tk{gap:0}.tk>.tkw,.tk>span{flex:none;width:168px;height:84px;min-width:0;margin-right:18px;padding:10px 14px;justify-content:center;border-radius:16px;background:rgba(255,255,255,.34)}
+.tk>.tkw img{width:100%!important;height:100%!important;max-width:none;object-fit:contain}
+@media(max-width:600px){.tk>.tkw,.tk>span{width:108px;height:66px;margin-right:10px;padding:8px}.bn{padding:1rem 0}}
+/* جاهزية التسويق */
+.rdh{display:flex;justify-content:space-between;margin-bottom:.5rem}.rdbar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.rdbar i{display:block;height:100%;background:var(--p)}
+.rdg h4{margin:1.3rem 0 .7rem;font-size:.95rem}.rdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem}
+.rdc{border:1px solid var(--bd);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}.rdc b{display:block}.rdc small{opacity:.6;display:block}.rdc .abtn{margin-top:auto}.rdc.ok{opacity:.65}
 </style></head><body>
 <noscript><div class="nsc">يرجى تفعيل JavaScript في المتصفح لعرض الموقع.</div></noscript>
 <div id="root"></div>
@@ -1299,7 +1310,7 @@ addEventListener('scroll',sc,{passive:true});
 function syncScroll(){const cp=$('#cp');document.body.style.overflow=(document.querySelector('#om,#lb,#ov,#cs,#rvw')||(cp&&!cp.hidden))?'hidden':''}
 function closeEl(el){if(!el)return;el.remove();syncScroll()}
 function cl(){$$('#lb').forEach(e=>e.remove());syncScroll()}
-let tstT=null;function toast(msg,err){let t=$('#tst');if(!t){t=document.createElement('div');t.id='tst';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.toggle('err',!!err);t.classList.add('show');clearTimeout(tstT);tstT=setTimeout(()=>t.classList.remove('show'),20000)}
+let tstT=null;function toast(msg,err){let t=$('#tst');if(!t){t=document.createElement('div');t.id='tst';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.toggle('err',!!err);t.classList.add('show');clearTimeout(tstT);tstT=setTimeout(()=>t.classList.remove('show'),30000)}
 function openLB(o){cl();const d=document.createElement('div');d.id='lb';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',o.title||'');
 d.innerHTML=`<div class="lbx"><div class="lbh"><div>${o.sub?`<small>${esc(o.sub)}</small>`:''}<h3>${esc(o.title)}</h3></div><div class="lba">${o.actions||''}<button class="ic" data-s="x" aria-label="إغلاق">✕</button></div></div>${o.imgs&&o.imgs.length?galH(o.imgs):(o.empty?`<p class="lbe">${esc(o.empty)}</p>`:'')}${o.body||''}</div>`;
 document.body.appendChild(d);syncScroll();d.querySelector('[data-s=x]').focus({preventScroll:true})}
@@ -1566,7 +1577,7 @@ const ORD={list:[],loaded:false,loading:false,err:'',q:'',f:'all'};
 const STS={pending:['جديد','s-pending'],paid:['مدفوع','s-paid'],progress:['قيد التنفيذ','s-progress'],done:['مكتمل','s-done'],cancelled:['ملغي','s-cancelled']};
 const tokOk=()=>TOK&&+TOK.split('.').slice(-2)[0]>Date.now();
 const isDirty=()=>JSON.stringify(S)!==PUB;
-function say(m,t=''){note=m;noteT=t;if($('#cp'))panel()}
+let sayT=null;function say(m,t=''){note=m;noteT=t;clearTimeout(sayT);if(m)sayT=setTimeout(()=>{note='';const n=$('.anote');if(n)n.remove()},30000);if($('#cp'))panel()}
 
 // ---------- الدخول ----------
 function gate(msg){if($('#ov'))return;if(MODE==='server'&&tokOk())return openAdmin();
@@ -1607,7 +1618,7 @@ const TG=(l,p,d)=>`<label class="tg"><input type="checkbox" data-ck="${p}" ${get
 const TG2=(l,p,d)=>`<label class="tg"><input type="checkbox" data-ck="${p}" ${get(S,p)===true?'checked':''}><i></i><span><b>${l}</b>${d?`<small>${d}</small>`:''}</span></label>`;
 const CO=(l,p,def)=>`<label class="f"><span>${l}</span><div style="display:flex;gap:.5rem"><input type="color" data-p="${p}" value="${esc(get(S,p))}"><button class="abtn sm" data-a="setv:${p}:${def}" type="button">الافتراضي</button></div></label>`;
 const UP=(l,p,lg)=>`<div class="f"><span>${l}</span><div class="ths ${lg?'lg':''}">${get(S,p)?`<div><img src="${esc(get(S,p))}" alt=""><button class="rm" data-a="clr:${p}" type="button">حذف</button></div>`:''}</div><label class="upb">${I.up}${get(S,p)?'تغيير الصورة':'رفع صورة'}<input type="file" accept="image/*" data-up="${p}" hidden></label></div>`;
-const UPM=(l,p)=>{const a=get(S,p)||[];return `<div class="f"><span>${l}</span><div class="ths">${a.map((s,j)=>`<div><img src="${esc(s)}" alt="">${j?`<button class="cv" data-a="cvi:${p}:${j}" type="button">غلاف</button>`:'<span class="cvb">الغلاف</span>'}<button class="rm" data-a="rmi:${p}:${j}" type="button">حذف</button></div>`).join('')}</div><label class="upb">${I.plus}إضافة صور<input type="file" accept="image/*" multiple data-upm="${p}" hidden></label><small class="hint">تقدر تختار أكثر من صورة. الأولى هي الغلاف. للحصول على أوضح جودة، ارفع صور بحجم 1600×1600 بكسل فأكثر (مربعة الشكل يفضّل)، وتُضغط تلقائياً بدون تصغير زائد.</small></div>`};
+const UPM=(l,p)=>{const a=get(S,p)||[];return `<div class="f"><span>${l}</span><div class="ths">${a.map((s,j)=>`<div><img src="${esc(s)}" alt="">${j?`<button class="cv" data-a="cvi:${p}:${j}" type="button">غلاف</button>`:'<span class="cvb">الغلاف</span>'}<button class="rm" data-a="rmi:${p}:${j}" type="button">حذف</button></div>`).join('')}</div><label class="upb">${I.plus}إضافة صور<input type="file" accept="image/*" multiple data-upm="${p}" hidden></label><small class="hint">تقدر تختار أكثر من صورة. الأولى هي الغلاف. المقاس المناسب: 1600×1200 بكسل (نسبة 4:3)، وصيغة JPG أو PNG أو WebP. خلّ العنصر المهم في وسط الصورة، لأن أسفلها يغطيه العنوان. تُضغط تلقائياً.</small></div>`};
 const CARD=(t,sub,inner,act)=>`<section class="acd"><div class="acdh"><div><h3>${t}</h3>${sub?`<p>${sub}</p>`:''}</div>${act?`<div class="rt">${act}</div>`:''}</div>${inner}</section>`;
 const LI=(title,p,i,n,inner)=>`<div class="lit"><div class="lith"><b>${title}</b><div class="rt"><button class="ib" data-a="mv:${p}:${i}:-1" ${i?'':'disabled'} title="لأعلى" type="button">${I.upa}</button><button class="ib" data-a="mv:${p}:${i}:1" ${i<n-1?'':'disabled'} title="لأسفل" type="button">${I.dna}</button><button class="ib dl" data-a="del:${p}:${i}" title="حذف" type="button">${I.trash}</button></div></div>${inner}</div>`;
 const ADD=(p,t)=>`<button class="abtn" data-a="add:${p}" type="button">${I.plus}${t}</button>`;
@@ -1935,7 +1946,9 @@ if(prev&&last<prev)tips.push(['الطلبات تراجعت','طلبات آخر �
 if(!tips.length)tips.push(['الأساسيات جاهزة','الخطوة الجاية: تراجع هذي الصفحة كل أسبوع وتتابع الأرقام.','','']);
 const cell=(l,v,s)=>`<div style="background:rgba(255,255,255,.04);border-radius:12px;padding:.8rem"><small>${l}</small><div><b style="font-size:1.4rem">${v}</b></div>${s?`<small>${s}</small>`:''}</div>`;
 const stats=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem">${cell('طلبات آخر ٣٠ يوم',last,prev?`${last>=prev?'▲':'▼'} قبلها ${prev}`:'')}${cell('إجمالي الطلبات',L.length,'')}${cell('نسبة التحويل لمدفوع',conv+'%',`${paid} طلب مدفوع`)}${cell('تنتظر رد',pend,pend?'ابدأ بالرد عليها':'ما فيه شي معلّق')}</div>`;
-const rows=chk.map(([t,ok,d,act])=>`<div class="tmr"><i>${ok?'✓':'!'}</i><div><b>${esc(t)}</b><small>${esc(d)}</small></div><div class="bdgs">${ok?'<span class="chip gr">مركّب</span>':'<span class="chip warn">ناقص</span>'}</div>${ok?'':`<button class="abtn sm" data-a="${act==='bk'?'bk':'go:'+act}">${act==='bk'?'نزّلها':'ركّبه'}</button>`}</div>`).join('');
+const done=chk.filter(x=>x[1]).length;
+const rdc=([t,ok,d,act])=>`<div class="rdc ${ok?'ok':''}"><span class="chip ${ok?'gr':'warn'}">${ok?'✓ مركّب':'ناقص'}</span><div><b>${esc(t)}</b><small>${esc(d)}</small></div>${ok?'':`<button class="abtn sm" data-a="${act==='bk'?'bk':'go:'+act}">${act==='bk'?'نزّلها':'ركّبه'}</button>`}</div>`;
+const rows=`<div class="rdh"><b>${done} من ${chk.length} جاهزة</b><small>باقي ${chk.length-done}</small></div><div class="rdbar"><i style="width:${Math.round(done/chk.length*100)}%"></i></div>`+[['التتبع والإعلانات',0,3],['الظهور في البحث والمشاركة',3,6],['التواصل والأمان',6,8]].map(([g,x,y])=>`<div class="rdg"><h4>${g}</h4><div class="rdl">${chk.slice(x,y).sort((m,n)=>m[1]-n[1]).map(rdc).join('')}</div></div>`).join('');
 const tipHtml=tips.map(([t,d,a,l])=>`<div class="tmr"><i>★</i><div><b>${esc(t)}</b><small>${esc(d)}</small></div>${a?`<button class="abtn sm" data-a="${esc(a)}">${esc(l)}</button>`:''}</div>`).join('');
 // تفاصيل القنوات — تجميع الطلبات حسب مصدر الزيارة (utm_source) الملتقط تلقائياً عند الدخول للموقع عبر رابط حملة
 const chBy={};L.forEach(o=>{const k=String(o.source||'').trim()||'بدون مصدر (دخول مباشر)';(chBy[k]=chBy[k]||{n:0,paid:0}).n++;if(['paid','progress','done'].includes(o.status))chBy[k].paid++});
