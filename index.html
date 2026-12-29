@@ -1160,6 +1160,29 @@ input[data-cap],select[data-cap],#cpP,#cpT,#cpA,#cpD,#cpN{background:var(--bg);c
 .rdh{display:flex;justify-content:space-between;margin-bottom:.5rem}.rdbar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.rdbar i{display:block;height:100%;background:var(--p)}
 .rdg h4{margin:1.3rem 0 .7rem;font-size:.95rem}.rdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem}
 .rdc{border:1px solid var(--bd);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}.rdc b{display:block}.rdc small{opacity:.6;display:block}.rdc .abtn{margin-top:auto}.rdc.ok{opacity:.65}
+/* تكيّف لوحة التحكم مع الشاشات الصغيرة */
+@media(min-width:761px) and (max-width:1320px){#cp .exf{grid-template-columns:repeat(3,minmax(0,1fr))}#cp .exf>button{grid-column:1/-1}}
+@media(max-width:760px){
+#cp .atb{height:auto;flex-wrap:wrap;padding:.55rem .8rem;row-gap:.45rem}
+#cp .atb .amb{order:0;flex:none}
+#cp .atb h1{order:1;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#cp .atb .ntwrap{order:2;flex:none}
+#cp .atb:after{content:"";order:3;flex-basis:100%;height:0;margin-top:-.45rem}
+#cp .atb .qsb{order:4;flex:none}
+#cp .atb .syb{order:5}
+#cp .atb .atba{order:6;margin-inline-start:auto}
+#cp input,#cp select,#cp textarea{max-width:100%}
+}
+@media(max-width:640px){
+#cp .cpx{overflow:visible}
+#cp .cpx .cpt,#cp .cpx .cpt tbody,#cp .cpx .cpt tfoot,#cp .cpx .cpt tr,#cp .cpx .cpt td{display:block;width:100%;min-width:0}
+#cp .cpx .cpt thead{display:none}
+#cp .cpx .cpt tr{border:1px solid var(--bd);border-radius:14px;padding:.35rem .8rem;margin-bottom:.6rem}
+#cp .cpx .cpt td{display:flex;justify-content:space-between;align-items:center;gap:.8rem;text-align:start;border:0;padding:.35rem 0;white-space:normal}
+#cp .cpx .cpt td:before{content:attr(data-l);opacity:.65;font-size:.78rem;flex:none}
+#cp .cpx .cpt td input{flex:0 1 60%}
+#cp .cpx .cpt td:empty{display:none}
+}
 </style></head><body>
 <noscript><div class="nsc">يرجى تفعيل JavaScript في المتصفح لعرض الموقع.</div></noscript>
 <div id="root"></div>
@@ -2373,7 +2396,7 @@ const tb={};U.forEach(e=>{(tb[e.dr]||(tb[e.dr]=[0,0]))[0]+=e.a;(tb[e.cr]||(tb[e.
 return{C,J,P,U,rev,exp,profit,cats,tb,rows,total:r2(rows.reduce((s,r)=>s+r.pct,0)),cashOpen:flow(B),cash:flow(U),inOps:rev,outOps:sum(P.filter(e=>e.type==='exp'&&e.cr==='cash')),inCap:sum(P.filter(e=>e.type==='in')),outDraw:sum(P.filter(e=>e.type==='draw')),retained:r2(rv(U)-ex(U)),capital:allCap,current:r2(sum(U.filter(e=>e.type==='exp'&&e.pid))-sum(U.filter(e=>e.type==='draw')))}}
 // ---- عناصر العرض ----
 const cpOpt=(v,sel,t)=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`;
-const cpTable=(h,r,foot)=>`<div class="cpx"><table class="cpt"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.length?r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="cpe">لا توجد بيانات في هذه الفترة</td></tr>`}</tbody>${foot?`<tfoot><tr>${foot.map(x=>`<td>${x}</td>`).join('')}</tr></tfoot>`:''}</table></div>`;
+const cpTable=(h,r,foot)=>`<div class="cpx"><table class="cpt"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.length?r.map(c=>`<tr>${c.map((x,i)=>`<td data-l="${esc(h[i]||'')}">${x}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="cpe">لا توجد بيانات في هذه الفترة</td></tr>`}</tbody>${foot?`<tfoot><tr>${foot.map((x,i)=>`<td data-l="${esc(h[i]||'')}">${x}</td>`).join('')}</tr></tfoot>`:''}</table></div>`;
 const cpKpi=a=>`<div class="cpk">${a.map(x=>`<div${x[2]?' class="'+x[2]+'"':''}><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>`;
 const cpSign=n=>n<0?'('+fm(-n)+')':fm(n);
 const cpCap=n=>n>0?fm(n):'0.00 <small>(لم يدفع)</small>';
