@@ -1133,6 +1133,13 @@ input[data-cap],select[data-cap],#cpP,#cpT,#cpA,#cpD,#cpN{background:var(--bg);c
 .ntdd,.ntdd .nth{background:#131a16!important;backdrop-filter:none}.ntdd{box-shadow:0 18px 50px rgba(0,0,0,.65)!important;opacity:1}
 /* قائمة الإشعارات فوق محتوى اللوحة */
 .atb{position:relative;z-index:20}
+/* المسوّقون */
+.afk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin-bottom:1.2rem}.afk .kpi{display:flex;flex-direction:column;gap:.2rem;border:1px solid var(--bd);border-radius:16px;padding:1rem 1.2rem}.afk b{font-size:1.7rem}.afk small{opacity:.6}
+.afl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:.9rem}.afc{border:1px solid var(--bd);border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;gap:.9rem;background:rgba(255,255,255,.025)}
+.afc header{display:flex;align-items:center;gap:.7rem}.afc header>div:nth-child(2){flex:1;min-width:0}.afc small{display:block;opacity:.6;font-size:.78rem}.afa{width:42px;height:42px;border-radius:12px;background:rgba(var(--pr),.2);display:flex;align-items:center;justify-content:center;font-weight:800}
+.afm2{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center}.afm2>div{background:rgba(255,255,255,.04);border-radius:10px;padding:.55rem .3rem}
+/* الشريط العلوي ما ينقص */
+@media(max-width:1400px){.atb .abtn>span{display:none}}
 .tk{gap:0}.tk>.tkw,.tk>span{flex:none;width:168px;height:84px;min-width:0;margin-right:18px;padding:10px 14px;justify-content:center;border-radius:16px;background:rgba(255,255,255,.34)}
 .tk>.tkw img{width:100%!important;height:100%!important;max-width:none;object-fit:contain}
 @media(max-width:600px){.tk>.tkw,.tk>span{width:108px;height:66px;margin-right:10px;padding:8px}.bn{padding:1rem 0}}
@@ -1925,15 +1932,15 @@ const form=AFF.editing?(()=>{
  ${!isNew?`<label>كلمة مرور دخول المسوّق لبوابته الخاصة (اتركها فاضية لو ما تبي تغييرها)<input id="afPw" type="password" placeholder="٦ أحرف أو أكثر" autocomplete="new-password"></label>${a.status==='pending'?`<p class="hint">هذا طلب انضمام جديد — عبّي النسبة وكلمة مرور وبعدين اضغط حفظ عشان يصير نشط ويقدر يدخل بوابته من <code dir="ltr">#affiliate</code></p>`:''}`:'<p class="hint">تقدر تعيّن كلمة مرور للمسوّق لاحقاً من زر «تعديل» عشان يدخل بوابته الخاصة ويشوف عمولاته بنفسه.</p>'}
  <div class="rt" style="margin-top:10px;display:flex;gap:8px"><button class="abtn pri" data-a="affSave:${isNew?'new':a.id}">${isNew?'إضافة':a.status==='pending'?'اعتماد وحفظ':'حفظ'}</button><button class="abtn" data-a="affCancel">إلغاء</button></div></div>`;
 })():'';
-const rows=AFF.list.length?AFF.list.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.note?`<br><small style="opacity:.6">${esc(a.note)}</small>`:''}</td><td dir="ltr" style="font-weight:700">${esc(a.code)}</td><td>${a.rate!=null?esc(a.rate)+'%':`${esc(cfg.rate)}% <small style="opacity:.6">(افتراضي)</small>`}</td><td>${affStatus(a.status)}</td><td>${a.refs||0}</td><td>${fm0(a.pending)} ر.س</td><td>${fm0(a.approved)} ر.س</td><td>${fm0(a.paid)} ر.س</td><td><div style="display:flex;gap:6px;flex-wrap:wrap">${a.status==='pending'?`<button class="abtn sm pri" data-a="affEdit:${a.id}">مراجعة الطلب</button>`:`<button class="abtn sm" data-a="affEdit:${a.id}">تعديل</button><button class="abtn sm" data-a="affToggle:${a.id}:${a.status==='active'?'suspended':'active'}">${a.status==='active'?'إيقاف':'تفعيل'}</button>`}${a.pending>0?`<button class="abtn sm pri" data-a="affPay:${a.id}:approved">اعتماد العمولة</button>`:''}${a.approved>0?`<button class="abtn sm pri" data-a="affPay:${a.id}:paid">تأكيد الدفع</button>`:''}</div></td></tr>`).join(''):'';
+const rows=AFF.list.length?AFF.list.map(a=>`<article class="afc"><header><div class="afa">${esc((a.name||'؟').trim().slice(0,1))}</div><div><b>${esc(a.name)}</b>${a.note?`<small>${esc(a.note)}</small>`:''}</div>${affStatus(a.status)}</header><div class="afm2"><div><small>الكود</small><b dir="ltr">${esc(a.code)}</b></div><div><small>النسبة</small><b>${a.rate!=null?esc(a.rate):esc(cfg.rate)}%</b></div><div><small>العملاء</small><b>${a.refs||0}</b></div></div><div class="afm2"><div><small>معلّقة</small><b>${fm0(a.pending)} ر.س</b></div><div><small>معتمدة</small><b>${fm0(a.approved)} ر.س</b></div><div><small>مدفوعة</small><b>${fm0(a.paid)} ر.س</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap">${a.status==='pending'?`<button class="abtn sm pri" data-a="affEdit:${a.id}">مراجعة الطلب</button>`:`<button class="abtn sm" data-a="affEdit:${a.id}">تعديل</button><button class="abtn sm" data-a="affToggle:${a.id}:${a.status==='active'?'suspended':'active'}">${a.status==='active'?'إيقاف':'تفعيل'}</button>`}${a.pending>0?`<button class="abtn sm pri" data-a="affPay:${a.id}:approved">اعتماد العمولة</button>`:''}${a.approved>0?`<button class="abtn sm pri" data-a="affPay:${a.id}:paid">تأكيد الدفع</button>`:''}</div></article>`).join(''):'';
 return CARD('المسوّقون بالعمولة','نسبة عمولة لكل مسوّق على فواتير عملائه المكتملة — مفصولة تماماً عن مكافآت إحالة العملاء',
 `${form}
-<div class="kpis" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+<div class="afk">
 <div class="kpi"><b>${fm0(totals.p)}</b><small>عمولات معلّقة (ر.س)</small></div>
 <div class="kpi"><b>${fm0(totals.ap)}</b><small>معتمدة بانتظار الدفع (ر.س)</small></div>
 <div class="kpi"><b>${fm0(totals.pd)}</b><small>مدفوعة فعلياً (ر.س)</small></div>
 </div>
-${AFF.list.length?`<div style="overflow:auto"><table class="tbl"><thead><tr><th>المسوّق</th><th>الكود</th><th>النسبة</th><th>الحالة</th><th>عملاء</th><th>معلّقة</th><th>معتمدة</th><th>مدفوعة</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:EMPTY(I.spark,'ما عندك مسوّقين بعد','أضف أول مسوّق بالعمولة وشارك معه كود الإحالة الخاص به، ويدخل تلقائياً لكل عميل يسجّل أو يطلب بهذا الكود.','')}
+${AFF.list.length?`<div class="afl">${rows}</div>`:EMPTY(I.spark,'ما عندك مسوّقين بعد','أضف أول مسوّق بالعمولة وشارك معه كود الإحالة الخاص به، ويدخل تلقائياً لكل عميل يسجّل أو يطلب بهذا الكود.','')}
 <p class="hint" style="margin-top:12px">العمولة تُحسب تلقائياً من صافي قيمة الفاتورة عند اكتمال سدادها بالكامل، وتُسجَّل «معلّقة» لحد ما تعتمدها وتدفعها فعلياً للمسوّق بنفسك (تحويل بنكي أو غيره) وتأكّدها من هنا.</p>`,
 `<button class="abtn pri" data-a="affNew">➕ إضافة مسوّق</button>`);
 }
