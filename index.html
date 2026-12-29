@@ -2411,7 +2411,7 @@ return h+CARD('إنشاء عقد شراكة','يتعبّى تلقائياً بأ
 // ---- الصفحة ----
 function capH(){const own=isOwner(),[from,to]=capRange(),d=capCalc(from,to),all=capCalc(),C=d.C;
 if(!C.p.some(p=>p.id===CPS))CPS=C.p[0]?C.p[0].id:'';
-let h=`<nav class="cpn-t" role="tablist">${[['home','نظرة عامة'],['partners','الشركاء وكشوفهم'],['ops','العمليات والقيود'],['reports','التقارير'],['contracts','العقود والتوقيعات']].map(t=>`<button type="button" role="tab" aria-selected="${CPT===t[0]}" data-cp="tab" data-id="${t[0]}">${t[1]}</button>`).join('')}</nav>`;
+let h=`<div class="cpn-t" role="tablist">${[['home','نظرة عامة'],['partners','الشركاء وكشوفهم'],['ops','العمليات والقيود'],['reports','التقارير'],['contracts','العقود والتوقيعات']].map(t=>`<button type="button" role="tab" aria-selected="${CPT===t[0]}" data-cp="tab" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>`;
 if(!can('invoices')||!can('expenses'))h+='<div class="anote warn">عشان تطلع الأرقام كاملة، لازم المالك يعطيك صلاحية «الفواتير» و«المصروفات» أيضاً.</div>';
 const warn=C.p.length&&C.mode!=='capital'&&Math.abs(all.total-100)>.05?`<div class="anote warn">مجموع النسب ${fm(all.total)}% ولازم يكون 100%، فيه ${fm(100-all.total)}% من الربح غير موزّع.${own?' <button type="button" class="abtn sm" data-cp="even">قسّم بالتساوي</button>':''}</div>`:'';
 if(CPT==='home'){const M={};all.J.forEach(e=>{if(!e.date||(e.type!=='rev'&&e.type!=='exp'))return;const k=e.date.slice(0,7),m=M[k]||(M[k]=[0,0]);m[e.type==='rev'?0:1]+=e.a});
